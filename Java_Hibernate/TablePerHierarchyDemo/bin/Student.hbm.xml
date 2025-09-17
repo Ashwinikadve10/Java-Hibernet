@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>  
+<!DOCTYPE hibernate-mapping PUBLIC  
+ "-//Hibernate/Hibernate Mapping DTD 5.3//EN"  
+ "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+ 
+ <hibernate-mapping>
+ <class name="com.mydata.Student" table="type1" discriminator-value="stud">
+ <id name="roll">
+ <generator class="assigned"></generator>
+ </id>
+ <discriminator column="studType" type="string"></discriminator>
+ <property name="name"></property>
+ <property name="address"></property>
+ 
+ <subclass name="com.mydata.BEStudent" discriminator-value="BE">
+ <property name="grade"></property>
+ <property name="stream"></property>
+ </subclass>
+ <subclass name="com.mydata.BSCStudent" discriminator-value="BSC">
+ <property name="per"></property>
+ <property name="subject"></property>
+ </subclass>
+  </class>
+ </hibernate-mapping>
